@@ -1,13 +1,20 @@
 /**
  * =============================================================================
  * TANVI KAKARALA — 3D EDITORIAL PORTFOLIO BOOK
- * Based on Tanvi Kakarala — Portfolio (1)
- * Zero-Diamond Luxury Editorial Aesthetic & Hardware-Accelerated 3D Transforms
- * Featuring:
- * - Watermark-free studio wave background
- * - Merged Academic Mastery (4 Years 4 Gold Medals) & Swecha Social Impact
- * - Merged 6-Stage Delivery Process & AI-Assisted Manifesto
- * - Grand Finale: "WORK WITH ME" with Luxury VIP Metallic Bank Card
+ * Light-Themed Luxury Editorial Aesthetic & Hardware-Accelerated 3D Transforms
+ * 
+ * SPREADS BREAKDOWN:
+ * - Cover (Step 0): Embossed title, portrait cutout & signature
+ * - Spread 1 (Step 1): Portrait in hanging chair & Who I Am / The Craft
+ * - Spread 2 (Step 2): Academic Mastery (4 Years · 4 Gold Medals)
+ *   Left: Convocation Gold Medal & Yellow Dress Department Topper Felicitation
+ *   Right: 14th Annual Day (Exuberance 2k24) & Multi-Semester Academic Merit Honors
+ * - Spread 3 (Step 3): Social Impact & Campus Bootcamps
+ *   Left: Swecha Core Volunteer Leadership (Maroon Shirts) & Govt School Digital Literacy
+ *   Right: Campus Technical Bootcamp (Packed Auditorium) & Hands-On Engineering Workshop
+ * - Spread 4 (Step 4): Philosophy, Rigor & Collaboration Finale
+ *   Left: Two Minds (Precision & Poise), Technical Seminar Keynote, 4-Stage Delivery & AI Manifesto
+ *   Right: Crafting What's Next, Authentic Signature & Work with Me link
  * =============================================================================
  */
 
@@ -26,117 +33,170 @@
  <div id="back"></div><div id="pages"></div>
 
  <!-- =======================================================================
-      BASE RIGHT PAGE (Changes per spread: p1, p2, p3)
+      BASE RIGHT PAGE (Changes per spread: p1, p2, p3, p4)
       ======================================================================= -->
- <div class="face R" style="z-index:1;backface-visibility:visible">
+ <div class="face R" id="baseRightPage" style="z-index:20;pointer-events:auto;backface-visibility:visible">
 
-  <!-- SPREAD 1 RIGHT: ABOUT ME (step <= 1) -->
+  <!-- SPREAD 1 RIGHT: ABOUT ME & THE CRAFT (step <= 1) -->
   <section class="pg" id="p1">
     <div>
       <div class="hd"><span>Chapter 01</span><span>About Me</span></div>
-      <h2>ABOUT ME</h2>
+      <h2>ABOUT ME &amp; THE CRAFT</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
-      <p style="margin-top:8px;color:var(--ink)">I’m <b style="color:var(--rose)">Tanvi Kakarala</b>, a Data &amp; Creative Builder crafting resilient cloud data systems alongside expressive, interactive digital experiences. My work bridges analytical rigor with editorial visual precision.</p>
+      <p style="margin-top:6px;font-size:12px;line-height:1.6;color:var(--ink)">
+        I’m <b style="color:var(--rose)">Tanvi Kakarala</b>, an Enterprise Data Engineer at TEKsystems and independent creative builder. I architect resilient cloud data lakehouses alongside tactile, luxury-grade web experiences.
+      </p>
     </div>
     <div>
-      <div class="card t">
-        <h3>Data Engineering &amp; Analytics</h3>
-        <p>Architecting scalable lakehouse pipelines, automated ETL/ELT workflows and semantic models across <b style="color:var(--teal)">Python, SQL, PySpark, Microsoft Fabric</b> and <b style="color:var(--teal)">Power BI</b>.</p>
+      <div class="card t" style="padding:10px 12px;margin:5px 0">
+        <h3 style="font-size:11.5px;margin-bottom:3px">Enterprise Data Engineering</h3>
+        <p style="font-size:10.5px;line-height:1.45">Scalable lakehouse pipelines, automated ETL/ELT workflows, and semantic models across <b style="color:var(--teal)">Microsoft Fabric, PySpark, SQL &amp; Power BI</b>.</p>
       </div>
-      <div class="card p">
-        <h3>Creative Web &amp; Agentic Automation</h3>
-        <p>Designing tactile 3D web interfaces, refined UI/UX systems, motion choreography and intelligent AI-assisted workflows that turn complex operations into effortless tools.</p>
+      <div class="card p" style="padding:10px 12px;margin:5px 0">
+        <h3 style="font-size:11.5px;margin-bottom:3px">Creative Web &amp; Agentic Systems</h3>
+        <p style="font-size:10.5px;line-height:1.45">Tactile 3D storytelling, hardware-accelerated motion, and production LLM evaluation pipelines with certified agentic tool use.</p>
       </div>
     </div>
     <div>
       <div class="pills">
-        <span>Python</span><span>SQL</span><span>PySpark</span><span>Microsoft Fabric</span><span>Power BI</span><span>React &amp; Motion</span><span>Agentic Workflows</span>
+        <span>Python</span><span>SQL</span><span>PySpark</span><span>Microsoft Fabric</span><span>Power BI</span><span>React &amp; 3D</span><span>Claude Certified</span>
       </div>
-      <div class="book-ft"><span>02</span><button data-go="n">Turn to Medals &rsaquo;</button></div>
+      <div class="book-ft"><span>02</span><button data-go="n">Turn to Academic Medals &rsaquo;</button></div>
     </div>
   </section>
 
-  <!-- SPREAD 2 RIGHT: MILESTONES & SOCIAL IMPACT (step === 2) -->
+  <!-- SPREAD 2 RIGHT: ANNUAL AWARDS & FELICITATIONS (step === 2) -->
   <section class="pg hid" id="p2">
     <div>
-      <div class="hd"><span>Chapter 02</span><span>Credentials &amp; Impact</span></div>
-      <h2 class="book-milestones-title">MILESTONES &amp; SOCIAL IMPACT</h2>
+      <div class="hd"><span>Chapter 02 · Merit &amp; Honors</span><span>04</span></div>
+      <h2 style="font-size:24px;margin-top:2px">ANNUAL HONORS &amp; FELICITATIONS</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
+      <p style="font-size:10.5px;line-height:1.4;color:var(--ink);margin-top:3px">
+        Recognized by college deans and presidential dignitaries on the grand auditorium stage.
+      </p>
     </div>
-    <div class="stats">
-      <div><b>99.9%</b>Pipeline SLA</div>
-      <div><b>10x</b>ETL Speedup</div>
-      <div><b>6+</b>Colleges &amp; Swecha</div>
+
+    <!-- Two Featured Annual Felicitation Photos -->
+    <div class="book-photo-pair">
+      <div class="book-photo-card" style="height:190px">
+        <img src="assets/images/medal-annual-day-exuberance.jpg" alt="14th Annual Day Exuberance 2k24 Felicitation" style="height:100%">
+        <div class="book-photo-badge">
+          <span>14th Annual Day (Exuberance 2k24) Felicitation</span>
+          <span class="book-photo-tag gold">EXUBERANCE</span>
+        </div>
+      </div>
+
+      <div class="book-photo-card" style="height:190px">
+        <img src="assets/images/medal-academic-merit-stage.jpg" alt="Academic Merit Stage Honor" style="height:100%">
+        <div class="book-photo-badge">
+          <span>Academic Merit Stage · Multi-Semester Distinction</span>
+          <span class="book-photo-tag rose">MERIT HONOR</span>
+        </div>
+      </div>
     </div>
-    <div>
-      <div class="card p">
-        <h3>Anthropic Claude Certified Developer — Foundations</h3>
-        <p>Certified in agentic tool-use architecture, structured evaluation pipelines and production LLM workflows.</p>
-      </div>
-      <div class="card t">
-        <h3>Enterprise Cloud &amp; Lakehouse Modernization</h3>
-        <p>Migrated legacy reporting onto Microsoft Fabric &amp; PySpark, cutting daily refresh latency by over 75%.</p>
-      </div>
-      <div class="card p">
-        <h3>Social Impact: Swecha Free Software Movement</h3>
-        <p>GLUG leader: conducted technical bootcamps across 6+ premier colleges (IARE, MLRIT, CBIT, CMR), equipped Govt school labs, and gathered speech datasets for Telugu AI models.</p>
-      </div>
-    </div>
-    <div class="book-ft"><span>04</span><button data-go="n">Next Spread &rsaquo;</button></div>
+
+    <div class="book-ft"><span>04</span><button data-go="n">Turn to Swecha &amp; Speeches &rsaquo;</button></div>
   </section>
 
-  <!-- SPREAD 3 RIGHT: CRAFTING WHAT'S NEXT & EDITORIAL FINALE (step === 3) -->
+  <!-- SPREAD 3 RIGHT: CAMPUS BOOTCAMPS & LECTURES (step === 3) -->
   <section class="pg hid" id="p3">
     <div>
-      <div class="hd"><span>Chapter 03</span><span>Let’s Collaborate</span></div>
-      <h2 style="margin-top:12px">CRAFTING WHAT’S NEXT</h2>
+      <div class="hd"><span>Chapter 03 · Speeches &amp; Bootcamps</span><span>06</span></div>
+      <h2 style="font-size:23px;margin-top:2px">CAMPUS BOOTCAMPS &amp; LECTURES</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
-      <p style="margin-top:14px;font-size:13px;line-height:1.75;color:var(--ink)">Whether architecting fault-tolerant cloud data pipelines or shaping tactile, editorial web experiences, I believe great engineering feels effortless, clear and deeply human.</p>
+      <p style="font-size:10.5px;line-height:1.4;color:var(--ink);margin-top:3px">
+        Conducting technical bootcamps across 6+ premier engineering colleges, training 1000+ students in systems &amp; data engineering.
+      </p>
     </div>
 
-    <div class="card" style="text-align:center;padding:18px 14px;margin-top:10px;">
-      <img src="assets/images/tanvi-signature.png" style="width:220px;display:block;margin:0 auto 8px" alt="Tanvi Kakarala">
-      <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin:0 0 14px;">Work • Learn • Grow</p>
-      <div style="display:flex;align-items:center;justify-content:center;gap:10px;">
-        <button class="cta a btn" data-go="0" style="margin:0">&#8634; Close Book</button>
-        <a class="cta b btn" href="#contact" style="margin:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:10px 18px;background:var(--rose);color:#fff;border-radius:99px;font-weight:600;font-size:12px;">Work with Me &darr;</a>
+    <!-- Two Featured Bootcamp/Speech Photos -->
+    <div class="book-photo-pair">
+      <div class="book-photo-card" style="height:200px">
+        <img src="assets/images/speech-campus-bootcamp-lecture.jpg" alt="Campus Technical Bootcamp Lecture" style="height:100%;object-position:center 35%">
+        <div class="book-photo-badge">
+          <span>Campus Technical Bootcamp · 6+ Premier Engineering Colleges</span>
+          <span class="book-photo-tag rose">BOOTCAMP</span>
+        </div>
+      </div>
+
+      <div class="book-photo-card" style="height:185px">
+        <img src="assets/images/speech-college-workshop-mentorship.jpg" alt="Classroom Workshop Mentorship" style="height:100%;object-position:center 35%">
+        <div class="book-photo-badge">
+          <span>Hands-On Engineering Workshop · Mentoring Future Engineers</span>
+          <span class="book-photo-tag teal">MENTORSHIP</span>
+        </div>
       </div>
     </div>
 
-    <div class="book-ft"><span>06</span><span>Hyderabad, India</span></div>
+    <div class="book-ft"><span>06</span><button data-go="n">Turn to Philosophy &rsaquo;</button></div>
+  </section>
+
+  <!-- SPREAD 4 RIGHT: CRAFTING WHAT'S NEXT & EDITORIAL FINALE (step === 4) -->
+  <section class="pg hid" id="p4">
+    <div>
+      <div class="hd"><span>Chapter 04 · Let’s Collaborate</span><span>08</span></div>
+      <h2 style="margin-top:14px">CRAFTING WHAT’S NEXT</h2>
+      <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
+      <p style="margin-top:14px;font-size:13px;line-height:1.75;color:var(--ink)">
+        Whether architecting fault-tolerant cloud data pipelines or shaping tactile, editorial web experiences, I believe great engineering feels effortless, clear and deeply human.
+      </p>
+    </div>
+
+    <div class="card" style="text-align:center;padding:22px 14px;margin-top:16px;">
+      <img src="assets/images/tanvi-signature.png" style="width:230px;display:block;margin:0 auto 10px" alt="Tanvi Kakarala">
+      <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin:0 0 16px;">Work • Learn • Grow</p>
+      <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
+        <button class="cta a btn" data-go="0" style="margin:0">&#8634; Close Book</button>
+        <a class="cta b btn" href="#contact" style="margin:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:11px 20px;background:var(--rose);color:#fff;border-radius:99px;font-weight:600;font-size:12px;">Work with Me &darr;</a>
+      </div>
+    </div>
+
+    <div class="book-ft"><span>08</span><span>Hyderabad, India</span></div>
   </section>
  </div>
 
  <!-- =======================================================================
-      LEAF 3: TWO MINDS, METHODOLOGY & AI MANIFESTO
+      LEAF 4: PHILOSOPHY, RIGOR & SEMINAR KEYNOTE (Spread 4 Left)
       ======================================================================= -->
- <div class="leaf" id="l3">
-  <div class="face R" style="visibility:hidden"></div>
+ <div class="leaf" id="l4">
+  <div class="face R" id="l4f">
+    <div class="pg" style="justify-content:center;align-items:center;text-align:center;font:500 24px 'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;color:#8F5364">
+      Philosophy &amp; Rigor
+    </div>
+  </div>
   <div class="face L">
     <section class="pg">
-      <div class="hd"><span>Philosophy &amp; Rigor</span><span>05</span></div>
+      <div class="hd"><span>Chapter 04 · Philosophy &amp; Rigor</span><span>07</span></div>
       <div style="text-align:center">
-        <svg class="venn" viewBox="0 0 200 200">
+        <svg class="venn" viewBox="0 0 200 200" style="width:135px;height:135px;margin:0 auto">
           <circle cx="82" cy="100" r="56" fill="rgba(58,138,168,.09)" stroke="#3A8AA8"/>
           <circle cx="118" cy="100" r="56" fill="rgba(196,75,115,.09)" stroke="#C44B73"/>
           <circle cx="100" cy="100" r="76" fill="none" stroke="#C99B8E" stroke-width=".8" stroke-dasharray="3 3"/>
           <text x="100" y="97" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" letter-spacing="1.6" fill="#7D4454">PRECISION</text>
           <text x="100" y="112" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="12" letter-spacing="1.6" fill="#7D4454">&amp; POISE</text>
         </svg>
-        <h2 style="font-size:26px;margin-top:4px">Two Minds, One Identity</h2>
+        <h2 style="font-size:22px;margin-top:2px">Two Minds, One Identity</h2>
         <div class="dv c2"><i></i><span class="dv-dot"></span><i></i></div>
-        <p style="max-width:320px;margin:4px auto 0;color:var(--ink);font-size:11px;line-height:1.45">Analytical architecture meets visual storytelling—combining structured data pipelines with calm, luxury-grade user interfaces.</p>
       </div>
 
-      <!-- 6-Stage Delivery Process Grid -->
+      <!-- Seminar Keynote Photo -->
+      <div class="book-photo-card" style="height:140px;margin:6px 0">
+        <img src="assets/images/speech-technical-seminar-hall.jpg" alt="Technical Seminar Keynote Address" style="height:100%;object-position:center 30%">
+        <div class="book-photo-badge">
+          <span>Auditorium Keynote · Technical Seminar Address</span>
+          <span class="book-photo-tag rose">KEYNOTE</span>
+        </div>
+      </div>
+
+      <!-- 4-Stage Delivery System Grid -->
       <div>
-        <div class="book-process-grid">
+        <div class="book-process-grid" style="margin:4px 0">
           <div class="book-process-item">
             <b>01 / Brief &amp; Scope</b>
-            <span>Clear architectural goals &amp; milestones.</span>
+            <span>Architectural goals &amp; milestones.</span>
           </div>
           <div class="book-process-item">
-            <b>02 / Design &amp; Schema</b>
+            <b>02 / Schema &amp; Motion</b>
             <span>Tactile prototypes &amp; lakehouse schemas.</span>
           </div>
           <div class="book-process-item">
@@ -149,9 +209,54 @@
           </div>
         </div>
 
-        <div class="card p" style="margin-top:2px;padding:8px 10px">
-          <h3 style="font-size:10.5px;margin-bottom:2px">🧠 AI-Assisted, Human-Reviewed</h3>
-          <p style="font-size:10px;line-height:1.4">Leveraging modern AI tooling for 5× velocity, with 100% human-verified code, security &amp; architectural ownership.</p>
+        <div class="card p" style="margin-top:2px;padding:6px 10px">
+          <h3 style="font-size:10px;margin-bottom:1px">🧠 AI-Assisted, Human-Reviewed</h3>
+          <p style="font-size:9.5px;line-height:1.35">Leveraging modern AI tooling for 5× velocity, with 100% human-verified code, security &amp; architectural ownership.</p>
+        </div>
+      </div>
+
+      <div class="book-ft"><button data-go="p">&lsaquo; Bootcamps</button><span>07</span></div>
+    </section>
+  </div>
+ </div>
+
+ <!-- =======================================================================
+      LEAF 3: SWECHA CORE TEAM & GOVT SCHOOL OUTREACH (Spread 3 Left)
+      ======================================================================= -->
+ <div class="leaf" id="l3">
+  <div class="face R" id="l3f">
+    <div class="pg" style="justify-content:center;align-items:center;text-align:center;font:500 24px 'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;color:#8F5364">
+      Social Impact
+    </div>
+  </div>
+  <div class="face L">
+    <section class="pg">
+      <div>
+        <div class="hd"><span>Chapter 03 · Social Impact</span><span>05</span></div>
+        <h2 style="font-size:23px;margin-top:2px">SWECHA CORE VOLUNTEER LEADERSHIP</h2>
+        <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
+        <p style="font-size:10.5px;line-height:1.4;color:var(--ink);margin-top:3px">
+          Free Software Movement · Free Science · Free Society. Spearheading student leadership, Telugu AI datasets, and rural school labs.
+        </p>
+      </div>
+
+      <div class="book-photo-pair">
+        <!-- Prominent Maroon Shirts Photo -->
+        <div class="book-photo-card" style="height:215px">
+          <img src="assets/images/swecha-core-team-maroon-shirts.jpg" alt="Swecha Core Team Volunteers in Maroon Shirts" style="height:100%;object-position:center 30%">
+          <div class="book-photo-badge">
+            <span>Swecha State Conference · Core Volunteer Leadership Team</span>
+            <span class="book-photo-tag rose">CORE TEAM</span>
+          </div>
+        </div>
+
+        <!-- Govt School Digital Empowerment -->
+        <div class="book-photo-card" style="height:175px">
+          <img src="assets/images/speech-swecha-govt-school-outreach.jpg" alt="Rural School Outreach" style="height:100%;object-position:center 25%">
+          <div class="book-photo-badge">
+            <span>Rural School Outreach · Digital Literacy at ZPHS Govt School</span>
+            <span class="book-photo-tag teal">COMMUNITY</span>
+          </div>
         </div>
       </div>
 
@@ -161,71 +266,40 @@
  </div>
 
  <!-- =======================================================================
-      LEAF 2: FOUR YEARS. FOUR GOLD MEDALS.
+      LEAF 2: FOUR YEARS. FOUR GOLD MEDALS. (Spread 2 Left)
       ======================================================================= -->
  <div class="leaf" id="l2">
   <div class="face R" id="l2f">
     <div class="pg" style="justify-content:center;align-items:center;text-align:center;font:500 24px 'Cormorant Garamond',serif;letter-spacing:.12em;text-transform:uppercase;color:#8F5364">
-      About Me
+      Academic Mastery
     </div>
   </div>
   <div class="face L">
     <section class="pg">
       <div>
-        <div class="hd"><span>Academic Mastery</span><span>Chapter 02</span></div>
-        <h2 style="font-size:27px">FOUR YEARS. FOUR GOLD MEDALS.</h2>
+        <div class="hd"><span>Chapter 02 · Academic Mastery</span><span>03</span></div>
+        <h2 style="font-size:24px;margin-top:2px">FOUR YEARS. FOUR GOLD MEDALS.</h2>
         <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
-        <p style="font-size:11px;line-height:1.45;color:var(--ink);margin-top:4px">
-          College Topper in <strong>every single year</strong> of B.Tech CSE (AI &amp; ML) at CMR Engineering College. The greatest milestone was escorting my parents onto the grand convocation stage for the presidential felicitation.
+        <p style="font-size:10.5px;line-height:1.4;color:var(--ink);margin-top:3px">
+          Consecutive College Topper across all 4 years of B.Tech CSE (AI &amp; ML) at CMR Engineering College.
         </p>
       </div>
 
-      <!-- 4 Dropping Gold Medals Row -->
-      <div>
-        <div class="book-medals-row">
-          <div class="book-medal-coin">
-            <div class="book-medal-badge">1</div>
-            <div class="book-medal-year">Year 1</div>
-            <div class="book-medal-sub">Rank #1</div>
-          </div>
-          <div class="book-medal-coin">
-            <div class="book-medal-badge">2</div>
-            <div class="book-medal-year">Year 2</div>
-            <div class="book-medal-sub">Rank #1</div>
-          </div>
-          <div class="book-medal-coin">
-            <div class="book-medal-badge">3</div>
-            <div class="book-medal-year">Year 3</div>
-            <div class="book-medal-sub">Rank #1</div>
-          </div>
-          <div class="book-medal-coin">
-            <div class="book-medal-badge">4</div>
-            <div class="book-medal-year">Year 4</div>
-            <div class="book-medal-sub">Rank #1</div>
+      <!-- Two Featured Medal Photos -->
+      <div class="book-photo-pair">
+        <div class="book-photo-card" style="height:190px">
+          <img src="assets/images/medal-convocation-ceremony.jpg" alt="Convocation Gold Medal Felicitation" style="height:100%">
+          <div class="book-photo-badge">
+            <span>Grand Convocation · Gold Medal with Parents</span>
+            <span class="book-photo-tag gold">GOLD MEDAL</span>
           </div>
         </div>
 
-        <!-- Academic Distinction Stats -->
-        <div class="stats" style="margin:4px 0 6px">
-          <div><b>93%</b>B.Tech Aggregate</div>
-          <div><b>98%</b>Intermediate MPC</div>
-          <div><b>#1</b>Dept Rank 1</div>
-        </div>
-
-        <!-- Award Cards -->
-        <div class="card medal" style="padding:8px 10px;margin:3px 0">
-          <u style="background:linear-gradient(135deg,#F6E2A8,#D9AC54);color:#5E4212;width:30px;height:30px;font-size:12px">&#9733;</u>
-          <div>
-            <h3 style="color:#6F3948;text-transform:none;letter-spacing:0;font-size:11px;margin-bottom:1px">Academic Excellence &amp; Dean’s Distinction</h3>
-            <small style="font-size:8.5px">Gold Honor • Computer &amp; Data Sciences</small>
-          </div>
-        </div>
-
-        <div class="card medal" style="padding:8px 10px;margin:3px 0">
-          <u style="background:linear-gradient(135deg,#F8D5DF,#D46C8C);color:#fff;width:30px;height:30px;font-size:12px">&#9733;</u>
-          <div>
-            <h3 style="color:#6F3948;text-transform:none;letter-spacing:0;font-size:11px;margin-bottom:1px">Data Engineering Delivery Excellence</h3>
-            <small style="font-size:8.5px">Spotlight Award • Enterprise Analytics</small>
+        <div class="book-photo-card" style="height:190px">
+          <img src="assets/images/academic-medal-felicitation-yellow.jpg" alt="Department Rank 1 Felicitation" style="height:100%">
+          <div class="book-photo-badge">
+            <span>Department Rank #1 · Academic Topper Honor</span>
+            <span class="book-photo-tag rose">RANK #1</span>
           </div>
         </div>
       </div>
@@ -236,7 +310,7 @@
  </div>
 
  <!-- =======================================================================
-      LEAF 1: FRONT COVER LEAF
+      LEAF 1: FRONT COVER LEAF (Cover & Spread 1 Left)
       ======================================================================= -->
  <div class="leaf" id="lc">
   <div class="face" id="cover">
@@ -270,16 +344,17 @@
 `;
 
     const $ = s => root.querySelector(s);
-    const N = 4;
+    const N = 5;
     let step = 0;
     let lock = false;
     let scale = 1;
 
     const L = [
       'Scroll or click to open',
-      'Spread 1 of 3 • About Me',
-      'Spread 2 of 3 • Four Years Four Gold Medals',
-      'Spread 3 of 3 • Work With Me'
+      'Spread 1 of 4 • Who I Am & The Craft',
+      'Spread 2 of 4 • Academic Mastery & Gold Medals',
+      'Spread 3 of 4 • Swecha Core Team & Bootcamps',
+      'Spread 4 of 4 • Philosophy & Collaboration'
     ];
 
     const book = $('#book');
@@ -287,6 +362,7 @@
     const lc = $('#lc');
     const l2 = $('#l2');
     const l3 = $('#l3');
+    const l4 = $('#l4');
     const dots = $('#dots');
 
     for (let i = 0; i < N; i++) {
@@ -335,25 +411,41 @@
       book.style.transform = step === 0 ? 'translateX(0)' : 'translateX(50%)';
       stage.classList.toggle('open', step > 0);
 
+      // LEAF 1 (Cover)
       lc.style.transform = `rotateY(${step >= 1 ? -180 : 0}deg)`;
-      lc.style.zIndex = step === 0 ? 30 : step === 1 ? 24 : 12;
+      lc.style.zIndex = step === 0 ? 40 : step === 1 ? 32 : 12;
       lc.style.pointerEvents = step <= 1 ? 'auto' : 'none';
 
+      // LEAF 2 (Spread 2 Left: Medals)
       l2.style.transform = `rotateY(${step >= 2 ? -180 : 0}deg)`;
-      l2.style.zIndex = step === 2 ? 26 : step === 1 ? 18 : 8;
+      l2.style.zIndex = step === 2 ? 34 : 14;
       l2.style.pointerEvents = step === 2 ? 'auto' : 'none';
+      l2.style.visibility = step >= 1 ? 'visible' : 'hidden';
       const l2f = $('#l2f');
-      if (l2f) l2f.style.opacity = step === 1 ? 0 : 1;
+      if (l2f) l2f.style.opacity = step >= 2 ? 1 : 0;
 
+      // LEAF 3 (Spread 3 Left: Swecha)
       l3.style.transform = `rotateY(${step >= 3 ? -180 : 0}deg)`;
-      l3.style.zIndex = step === 3 ? 28 : step === 2 ? 15 : 5;
-      l3.style.opacity = step >= 2 ? 1 : 0;
+      l3.style.zIndex = step === 3 ? 36 : 16;
       l3.style.pointerEvents = step === 3 ? 'auto' : 'none';
+      l3.style.visibility = step >= 2 ? 'visible' : 'hidden';
+      const l3f = $('#l3f');
+      if (l3f) l3f.style.opacity = step >= 3 ? 1 : 0;
 
-      const p1 = $('#p1'), p2 = $('#p2'), p3 = $('#p3');
+      // LEAF 4 (Spread 4 Left: Philosophy & Rigor)
+      l4.style.transform = `rotateY(${step >= 4 ? -180 : 0}deg)`;
+      l4.style.zIndex = step === 4 ? 38 : 10;
+      l4.style.pointerEvents = step === 4 ? 'auto' : 'none';
+      l4.style.visibility = step >= 3 ? 'visible' : 'hidden';
+      const l4f = $('#l4f');
+      if (l4f) l4f.style.opacity = step >= 4 ? 1 : 0;
+
+      // Right Base Pages
+      const p1 = $('#p1'), p2 = $('#p2'), p3 = $('#p3'), p4 = $('#p4');
       if (p1) p1.classList.toggle('hid', step > 1);
       if (p2) p2.classList.toggle('hid', step !== 2);
       if (p3) p3.classList.toggle('hid', step !== 3);
+      if (p4) p4.classList.toggle('hid', step !== 4);
 
       const prev = $('#prev'), next = $('#next'), hbtn = $('#hbtn');
       if (prev) prev.disabled = step === 0;
@@ -390,7 +482,7 @@
 
         // If at step 0 and scrolling up, allow normal page scroll
         if (step === 0 && d < 0) return;
-        // If at step 3 and scrolling down, allow normal page scroll
+        // If at step 4 and scrolling down, allow normal page scroll to contact
         if (step === N - 1 && d > 0) return;
 
         e.preventDefault();
