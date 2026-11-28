@@ -41,28 +41,26 @@
   <section class="pg" id="p1">
     <div>
       <div class="hd"><span>Chapter 01</span><span>About Me</span></div>
-      <h2>ABOUT ME &amp; THE CRAFT</h2>
+      <h2>WHO I AM &amp; THE CRAFT</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
-      <p style="margin-top:6px;font-size:12px;line-height:1.6;color:var(--ink)">
-        I’m <b style="color:var(--rose)">Tanvi Kakarala</b>, an Enterprise Data Engineer at TEKsystems and independent creative builder. I architect resilient cloud data lakehouses alongside tactile, luxury-grade web experiences.
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.6;color:var(--ink)">
+        <b style="color:var(--rose)">Tanvi Kakarala</b> — Enterprise Data Engineer at TEKsystems &amp; Independent Solutions Architect. Merging cloud data rigor with bespoke 3D web craft.
       </p>
     </div>
-    <div>
-      <div class="card t" style="padding:10px 12px;margin:5px 0">
-        <h3 style="font-size:11.5px;margin-bottom:3px">Enterprise Data Engineering</h3>
-        <p style="font-size:10.5px;line-height:1.45">Scalable lakehouse pipelines, automated ETL/ELT workflows, and semantic models across <b style="color:var(--teal)">Microsoft Fabric, PySpark, SQL &amp; Power BI</b>.</p>
+    <div style="display:flex;flex-direction:column;gap:12px;margin:8px 0;">
+      <div class="card t" style="padding:13px 15px;margin:0">
+        <h3 style="font-size:12px;margin-bottom:4px;color:var(--teal)">Enterprise Cloud &amp; Lakehouse</h3>
+        <p style="font-size:10.5px;line-height:1.5">Scalable PySpark ETL pipelines, semantic models, and automated reporting across Microsoft Fabric, SQL &amp; Power BI.</p>
       </div>
-      <div class="card p" style="padding:10px 12px;margin:5px 0">
-        <h3 style="font-size:11.5px;margin-bottom:3px">Creative Web &amp; Agentic Systems</h3>
-        <p style="font-size:10.5px;line-height:1.45">Tactile 3D storytelling, hardware-accelerated motion, and production LLM evaluation pipelines with certified agentic tool use.</p>
+      <div class="card p" style="padding:13px 15px;margin:0">
+        <h3 style="font-size:12px;margin-bottom:4px;color:var(--rose)">Creative Web &amp; Agentic AI</h3>
+        <p style="font-size:10.5px;line-height:1.5">Hardware-accelerated 3D motion, refined tactile UI/UX, and production LLM workflows with certified agentic tool use.</p>
+      </div>
+      <div class="pills" style="margin-top:4px;">
+        <span>Microsoft Fabric</span><span>PySpark</span><span>SQL</span><span>Power BI</span><span>React &amp; 3D</span><span>Claude Certified</span>
       </div>
     </div>
-    <div>
-      <div class="pills">
-        <span>Python</span><span>SQL</span><span>PySpark</span><span>Microsoft Fabric</span><span>Power BI</span><span>React &amp; 3D</span><span>Claude Certified</span>
-      </div>
-      <div class="book-ft"><span>02</span><button data-go="n">Turn to Academic Medals &rsaquo;</button></div>
-    </div>
+    <div class="book-ft"><span>02</span><button data-go="n">Turn to Academic Medals &rsaquo;</button></div>
   </section>
 
   <!-- SPREAD 2 RIGHT: ANNUAL AWARDS & FELICITATIONS (step === 2) -->
@@ -79,7 +77,7 @@
     <!-- Two Featured Annual Felicitation Photos -->
     <div class="book-photo-pair">
       <div class="book-photo-card" style="height:190px">
-        <img src="assets/images/medal-annual-day-exuberance.jpg" alt="14th Annual Day Exuberance 2k24 Felicitation" style="height:100%">
+        <img src="assets/images/medal-annual-day-exuberance.jpg" alt="14th Annual Day Exuberance 2k24 Felicitation" style="height:100%;object-position:center center">
         <div class="book-photo-badge">
           <span>14th Annual Day (Exuberance 2k24) Felicitation</span>
           <span class="book-photo-tag gold">EXUBERANCE</span>
@@ -87,7 +85,7 @@
       </div>
 
       <div class="book-photo-card" style="height:190px">
-        <img src="assets/images/medal-academic-merit-stage.jpg" alt="Academic Merit Stage Honor" style="height:100%">
+        <img src="assets/images/medal-academic-merit-stage.jpg" alt="Academic Merit Stage Honor" style="height:100%;object-position:center 45%">
         <div class="book-photo-badge">
           <span>Academic Merit Stage · Multi-Semester Distinction</span>
           <span class="book-photo-tag rose">MERIT HONOR</span>
@@ -134,20 +132,20 @@
   <!-- SPREAD 4 RIGHT: CRAFTING WHAT'S NEXT & EDITORIAL FINALE (step === 4) -->
   <section class="pg hid" id="p4">
     <div>
-      <div class="hd"><span>Chapter 04 · Let’s Collaborate</span><span>08</span></div>
-      <h2 style="margin-top:14px">CRAFTING WHAT’S NEXT</h2>
+      <div class="hd"><span>Chapter 04 · Collaboration</span><span>08</span></div>
+      <h2 style="margin-top:10px;font-size:26px">CRAFTING WHAT’S NEXT</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
-      <p style="margin-top:14px;font-size:13px;line-height:1.75;color:var(--ink)">
-        Whether architecting fault-tolerant cloud data pipelines or shaping tactile, editorial web experiences, I believe great engineering feels effortless, clear and deeply human.
+      <p style="margin-top:10px;font-size:12.5px;line-height:1.65;color:var(--ink)">
+        Great engineering feels effortless, resilient, and deeply human. Available for enterprise data pipelines, bespoke 3D web craft, and intelligent automation systems.
       </p>
     </div>
 
-    <div class="card" style="text-align:center;padding:22px 14px;margin-top:16px;">
+    <div class="card" style="text-align:center;padding:22px 16px;margin:18px 0 10px;">
       <img src="assets/images/tanvi-signature.png" style="width:230px;display:block;margin:0 auto 10px" alt="Tanvi Kakarala">
       <p style="font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mid);margin:0 0 16px;">Work • Learn • Grow</p>
       <div style="display:flex;align-items:center;justify-content:center;gap:12px;">
         <button class="cta a btn" data-go="0" style="margin:0">&#8634; Close Book</button>
-        <a class="cta b btn" href="#contact" style="margin:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:11px 20px;background:var(--rose);color:#fff;border-radius:99px;font-weight:600;font-size:12px;">Work with Me &darr;</a>
+        <a class="cta b btn" href="#contact" style="margin:0;display:inline-flex;align-items:center;gap:6px;text-decoration:none;padding:11px 22px;background:var(--rose);color:#fff;border-radius:99px;font-weight:600;font-size:12px;box-shadow:0 4px 14px rgba(196,75,115,0.3);">Work with Me &darr;</a>
       </div>
     </div>
 
@@ -168,7 +166,7 @@
     <section class="pg">
       <div class="hd"><span>Chapter 04 · Philosophy &amp; Rigor</span><span>07</span></div>
       <div style="text-align:center">
-        <svg class="venn" viewBox="0 0 200 200" style="width:135px;height:135px;margin:0 auto">
+        <svg class="venn" viewBox="0 0 200 200" style="width:125px;height:125px;margin:0 auto">
           <circle cx="82" cy="100" r="56" fill="rgba(58,138,168,.09)" stroke="#3A8AA8"/>
           <circle cx="118" cy="100" r="56" fill="rgba(196,75,115,.09)" stroke="#C44B73"/>
           <circle cx="100" cy="100" r="76" fill="none" stroke="#C99B8E" stroke-width=".8" stroke-dasharray="3 3"/>
@@ -177,41 +175,27 @@
         </svg>
         <h2 style="font-size:22px;margin-top:2px">Two Minds, One Identity</h2>
         <div class="dv c2"><i></i><span class="dv-dot"></span><i></i></div>
+        <p style="font-size:10.5px;color:var(--ink);margin-top:2px">Analytical data architecture meets bespoke visual storytelling.</p>
       </div>
 
-      <!-- Seminar Keynote Photo -->
-      <div class="book-photo-card" style="height:140px;margin:6px 0">
-        <img src="assets/images/speech-technical-seminar-hall.jpg" alt="Technical Seminar Keynote Address" style="height:100%;object-position:center 30%">
+      <!-- Seminar Keynote Photo with Auditorium Audience Clearly Visible -->
+      <div class="book-photo-card" style="height:175px;margin:6px 0">
+        <img src="assets/images/speech-technical-seminar-hall.jpg" alt="Technical Seminar Keynote Address" style="height:100%;object-position:center center">
         <div class="book-photo-badge">
           <span>Auditorium Keynote · Technical Seminar Address</span>
           <span class="book-photo-tag rose">KEYNOTE</span>
         </div>
       </div>
 
-      <!-- 4-Stage Delivery System Grid -->
-      <div>
-        <div class="book-process-grid" style="margin:4px 0">
-          <div class="book-process-item">
-            <b>01 / Brief &amp; Scope</b>
-            <span>Architectural goals &amp; milestones.</span>
-          </div>
-          <div class="book-process-item">
-            <b>02 / Schema &amp; Motion</b>
-            <span>Tactile prototypes &amp; lakehouse schemas.</span>
-          </div>
-          <div class="book-process-item">
-            <b>03 / High-Speed Build</b>
-            <span>PySpark ETL, React &amp; hardware motion.</span>
-          </div>
-          <div class="book-process-item">
-            <b>04 / Multi-Device QA</b>
-            <span>Automated quality checks &amp; SLA validation.</span>
-          </div>
+      <!-- Quality Delivery & Manifesto Cards -->
+      <div style="margin-top:4px;display:flex;flex-direction:column;gap:5px;">
+        <div class="card p" style="padding:8px 12px;margin:0;">
+          <b style="font-size:10.5px;color:var(--rose);display:block;margin-bottom:1px;">End-to-End Delivery System</b>
+          <p style="font-size:9.5px;line-height:1.4;color:var(--ink);">Brief &amp; Schema &rarr; High-Speed Build &rarr; Multi-Device QA &rarr; Production SLA.</p>
         </div>
-
-        <div class="card p" style="margin-top:2px;padding:6px 10px">
-          <h3 style="font-size:10px;margin-bottom:1px">🧠 AI-Assisted, Human-Reviewed</h3>
-          <p style="font-size:9.5px;line-height:1.35">Leveraging modern AI tooling for 5× velocity, with 100% human-verified code, security &amp; architectural ownership.</p>
+        <div class="card t" style="padding:8px 12px;margin:0;">
+          <b style="font-size:10.5px;color:var(--teal);display:block;margin-bottom:1px;">AI-Assisted, Human-Reviewed</b>
+          <p style="font-size:9.5px;line-height:1.4;color:var(--ink);">5&times; delivery velocity paired with 100% human-verified code, security &amp; architectural ownership.</p>
         </div>
       </div>
 
@@ -250,9 +234,9 @@
           </div>
         </div>
 
-        <!-- Govt School Digital Empowerment -->
-        <div class="book-photo-card" style="height:175px">
-          <img src="assets/images/speech-swecha-govt-school-outreach.jpg" alt="Rural School Outreach" style="height:100%;object-position:center 25%">
+        <!-- Govt School Digital Empowerment with Audience (Students) Clearly Visible -->
+        <div class="book-photo-card" style="height:185px">
+          <img src="assets/images/speech-swecha-govt-school-outreach.jpg" alt="Rural School Outreach" style="height:100%;object-position:center center">
           <div class="book-photo-badge">
             <span>Rural School Outreach · Digital Literacy at ZPHS Govt School</span>
             <span class="book-photo-tag teal">COMMUNITY</span>
@@ -285,18 +269,18 @@
         </p>
       </div>
 
-      <!-- Two Featured Medal Photos -->
+      <!-- Two Featured Medal Photos (Convocation Zoomed Out so Guest in Suit is Visible) -->
       <div class="book-photo-pair">
         <div class="book-photo-card" style="height:190px">
-          <img src="assets/images/medal-convocation-ceremony.jpg" alt="Convocation Gold Medal Felicitation" style="height:100%">
+          <img src="assets/images/medal-convocation-ceremony.jpg" alt="Convocation Gold Medal Felicitation" style="height:100%;object-position:left center">
           <div class="book-photo-badge">
-            <span>Grand Convocation · Gold Medal with Parents</span>
+            <span>Grand Convocation · Gold Medal with Parents &amp; Guest</span>
             <span class="book-photo-tag gold">GOLD MEDAL</span>
           </div>
         </div>
 
         <div class="book-photo-card" style="height:190px">
-          <img src="assets/images/academic-medal-felicitation-yellow.jpg" alt="Department Rank 1 Felicitation" style="height:100%">
+          <img src="assets/images/academic-medal-felicitation-yellow.jpg" alt="Department Rank 1 Felicitation" style="height:100%;object-position:center center">
           <div class="book-photo-badge">
             <span>Department Rank #1 · Academic Topper Honor</span>
             <span class="book-photo-tag rose">RANK #1</span>

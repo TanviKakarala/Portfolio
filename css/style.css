@@ -3727,6 +3727,23 @@ html {
   color: #4A2B08;
 }
 
+/* Balanced Spacing for Chapter 1 and Chapter 4 */
+#aboutBookRoot #p1 {
+  justify-content: space-between !important;
+}
+
+#aboutBookRoot #p1 .book-ft {
+  margin-top: auto !important;
+}
+
+#aboutBookRoot #p4 {
+  justify-content: space-between !important;
+}
+
+#aboutBookRoot #p4 .book-ft {
+  margin-top: auto !important;
+}
+
 #aboutBookRoot .venn {
   width: 170px;
   height: 170px;
