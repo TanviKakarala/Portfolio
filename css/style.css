@@ -261,6 +261,34 @@ a, button {
      accents, cyan-hover links, and vibrant blue-pink gradient "WORK WITH US" button
    - Geometry: Compact, balanced proportions matching the verified rectangle navbar
    ========================================================================== */
+/* ==========================================================================
+   TOP-LEFT SITE BRAND ANCHOR (Tanvi Kakarala Official Logo)
+   ========================================================================== */
+.site-brand-anchor {
+  position: fixed;
+  top: 18px;
+  left: 28px;
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer !important;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 16px rgba(0, 245, 255, 0.22));
+}
+
+.site-brand-anchor:hover {
+  transform: translateY(-1px) scale(1.05);
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(255, 42, 133, 0.45));
+}
+
+.site-brand-logo-img {
+  height: clamp(38px, 4.6vh, 48px);
+  width: auto;
+  object-fit: contain;
+  display: block;
+}
+
 .top-nav-bar {
   position: fixed;
   top: 24px;
@@ -4647,6 +4675,27 @@ html {
   color: var(--text-muted);
 }
 
+.ft-brand-center {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.ft-logo-img {
+  height: clamp(44px, 5.5vh, 60px);
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.75)) drop-shadow(0 0 16px rgba(0, 245, 255, 0.18));
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), filter 0.35s ease;
+}
+
+.ft-logo-img:hover {
+  transform: translateY(-2px) scale(1.06);
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.85)) drop-shadow(0 0 24px rgba(255, 42, 133, 0.4));
+}
+
 .ft-links {
   display: flex;
   gap: 18px;
@@ -4922,6 +4971,15 @@ html {
   .stage {
     --S: min(78svh, 110vw);
     --gap: .025;
+  }
+
+  /* Top-Left Site Brand Anchor Mobile Optimization */
+  .site-brand-anchor {
+    top: 12px;
+    left: 14px;
+  }
+  .site-brand-logo-img {
+    height: 32px;
   }
 
   /* Top-Right Rectangular Navbar Mobile Optimization */
