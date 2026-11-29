@@ -76,17 +76,21 @@
 
     <!-- Two Featured Annual Felicitation Photos -->
     <div class="book-photo-pair">
-      <div class="book-photo-card" style="height:190px">
-        <img src="assets/images/medal-annual-day-exuberance.jpg" alt="14th Annual Day Exuberance 2k24 Felicitation" style="height:100%;object-position:center center">
-        <div class="book-photo-badge">
+      <div>
+        <div class="book-photo-card" style="height:205px">
+          <img src="assets/images/medal-annual-day-exuberance.jpg" alt="14th Annual Day Exuberance 2k24 Felicitation" style="height:100%;object-position:center center">
+        </div>
+        <div class="book-photo-caption" style="margin-top:2px;margin-bottom:6px">
           <span>14th Annual Day (Exuberance 2k24) Felicitation</span>
           <span class="book-photo-tag gold">EXUBERANCE</span>
         </div>
       </div>
 
-      <div class="book-photo-card" style="height:190px">
-        <img src="assets/images/medal-academic-merit-stage.jpg" alt="Academic Merit Stage Honor" style="height:100%;object-position:center 45%">
-        <div class="book-photo-badge">
+      <div>
+        <div class="book-photo-card" style="height:200px">
+          <img src="assets/images/medal-academic-merit-stage.jpg" alt="Academic Merit Stage Honor" style="height:100%;object-position:center 45%">
+        </div>
+        <div class="book-photo-caption" style="margin-top:2px">
           <span>Academic Merit Stage · Multi-Semester Distinction</span>
           <span class="book-photo-tag rose">MERIT HONOR</span>
         </div>
@@ -109,17 +113,21 @@
 
     <!-- Two Featured Bootcamp/Speech Photos -->
     <div class="book-photo-pair">
-      <div class="book-photo-card" style="height:200px">
-        <img src="assets/images/speech-campus-bootcamp-lecture.jpg" alt="Campus Technical Bootcamp Lecture" style="height:100%;object-position:center 35%">
-        <div class="book-photo-badge">
+      <div>
+        <div class="book-photo-card" style="height:205px">
+          <img src="assets/images/speech-campus-bootcamp-lecture.jpg" alt="Campus Technical Bootcamp Lecture" style="height:100%;object-position:center 35%">
+        </div>
+        <div class="book-photo-caption" style="margin-top:2px;margin-bottom:6px">
           <span>Campus Technical Bootcamp · 6+ Premier Engineering Colleges</span>
           <span class="book-photo-tag rose">BOOTCAMP</span>
         </div>
       </div>
 
-      <div class="book-photo-card" style="height:185px">
-        <img src="assets/images/speech-college-workshop-mentorship.jpg" alt="Classroom Workshop Mentorship" style="height:100%;object-position:center 35%">
-        <div class="book-photo-badge">
+      <div>
+        <div class="book-photo-card" style="height:200px">
+          <img src="assets/images/speech-college-workshop-mentorship.jpg" alt="Classroom Workshop Mentorship" style="height:100%;object-position:center 35%">
+        </div>
+        <div class="book-photo-caption" style="margin-top:2px">
           <span>Hands-On Engineering Workshop · Mentoring Future Engineers</span>
           <span class="book-photo-tag teal">MENTORSHIP</span>
         </div>
@@ -179,16 +187,18 @@
       </div>
 
       <!-- Seminar Keynote Photo with Auditorium Audience Clearly Visible -->
-      <div class="book-photo-card" style="height:175px;margin:6px 0">
-        <img src="assets/images/speech-technical-seminar-hall.jpg" alt="Technical Seminar Keynote Address" style="height:100%;object-position:center center">
-        <div class="book-photo-badge">
+      <div>
+        <div class="book-photo-card" style="height:215px;margin:5px 0 2px;">
+          <img src="assets/images/speech-technical-seminar-hall.jpg" alt="Technical Seminar Keynote Address" style="height:100%;object-position:center center">
+        </div>
+        <div class="book-photo-caption" style="margin-bottom:6px">
           <span>Auditorium Keynote · Technical Seminar Address</span>
           <span class="book-photo-tag rose">KEYNOTE</span>
         </div>
       </div>
 
       <!-- Quality Delivery & Manifesto Cards -->
-      <div style="margin-top:4px;display:flex;flex-direction:column;gap:5px;">
+      <div style="margin-top:2px;display:flex;flex-direction:column;gap:5px;">
         <div class="card p" style="padding:8px 12px;margin:0;">
           <b style="font-size:10.5px;color:var(--rose);display:block;margin-bottom:1px;">End-to-End Delivery System</b>
           <p style="font-size:9.5px;line-height:1.4;color:var(--ink);">Brief &amp; Schema &rarr; High-Speed Build &rarr; Multi-Device QA &rarr; Production SLA.</p>
@@ -226,18 +236,22 @@
 
       <div class="book-photo-pair">
         <!-- Prominent Maroon Shirts Photo -->
-        <div class="book-photo-card" style="height:215px">
-          <img src="assets/images/swecha-core-team-maroon-shirts.jpg" alt="Swecha Core Team Volunteers in Maroon Shirts" style="height:100%;object-position:center 30%">
-          <div class="book-photo-badge">
+        <div>
+          <div class="book-photo-card" style="height:205px">
+            <img src="assets/images/swecha-core-team-maroon-shirts.jpg" alt="Swecha Core Team Volunteers in Maroon Shirts" style="height:100%;object-position:center 30%">
+          </div>
+          <div class="book-photo-caption" style="margin-top:2px;margin-bottom:6px">
             <span>Swecha State Conference · Core Volunteer Leadership Team</span>
             <span class="book-photo-tag rose">CORE TEAM</span>
           </div>
         </div>
 
         <!-- Govt School Digital Empowerment with Audience (Students) Clearly Visible -->
-        <div class="book-photo-card" style="height:185px">
-          <img src="assets/images/speech-swecha-govt-school-outreach.jpg" alt="Rural School Outreach" style="height:100%;object-position:center center">
-          <div class="book-photo-badge">
+        <div>
+          <div class="book-photo-card" style="height:200px">
+            <img src="assets/images/speech-swecha-govt-school-outreach.jpg" alt="Rural School Outreach" style="height:100%;object-position:center center">
+          </div>
+          <div class="book-photo-caption" style="margin-top:2px">
             <span>Rural School Outreach · Digital Literacy at ZPHS Govt School</span>
             <span class="book-photo-tag teal">COMMUNITY</span>
           </div>
@@ -271,17 +285,21 @@
 
       <!-- Two Featured Medal Photos (Convocation Zoomed Out so Guest in Suit is Visible) -->
       <div class="book-photo-pair">
-        <div class="book-photo-card" style="height:190px">
-          <img src="assets/images/medal-convocation-ceremony.jpg" alt="Convocation Gold Medal Felicitation" style="height:100%;object-position:left center">
-          <div class="book-photo-badge">
+        <div>
+          <div class="book-photo-card" style="height:205px">
+            <img src="assets/images/medal-convocation-ceremony.jpg" alt="Convocation Gold Medal Felicitation" style="height:100%;object-position:center center">
+          </div>
+          <div class="book-photo-caption" style="margin-top:2px;margin-bottom:6px">
             <span>Grand Convocation · Gold Medal with Parents &amp; Guest</span>
             <span class="book-photo-tag gold">GOLD MEDAL</span>
           </div>
         </div>
 
-        <div class="book-photo-card" style="height:190px">
-          <img src="assets/images/academic-medal-felicitation-yellow.jpg" alt="Department Rank 1 Felicitation" style="height:100%;object-position:center center">
-          <div class="book-photo-badge">
+        <div>
+          <div class="book-photo-card" style="height:200px">
+            <img src="assets/images/academic-medal-felicitation-yellow.jpg" alt="Department Rank 1 Felicitation" style="height:100%;object-position:center center">
+          </div>
+          <div class="book-photo-caption" style="margin-top:2px">
             <span>Department Rank #1 · Academic Topper Honor</span>
             <span class="book-photo-tag rose">RANK #1</span>
           </div>

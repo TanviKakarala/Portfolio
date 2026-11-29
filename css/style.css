@@ -2879,7 +2879,7 @@ html {
 #aboutBookRoot #bg {
   position: absolute;
   inset: 0;
-  background: #e8d6da url('../assets/images/book-studio-bg.webp') center/cover no-repeat;
+  background: #e8d6da url('../assets/images/book-studio-bg.webp?v=1795980000') center/cover no-repeat;
   z-index: 1;
 }
 
@@ -3725,6 +3725,23 @@ html {
 #aboutBookRoot .book-photo-tag.gold {
   background: linear-gradient(135deg, #F9E29B, #D4AF37);
   color: #4A2B08;
+}
+
+#aboutBookRoot .book-photo-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 3px 2px 0;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--rose);
+}
+
+#aboutBookRoot .book-photo-caption span:first-child {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Balanced Spacing for Chapter 1 and Chapter 4 */
