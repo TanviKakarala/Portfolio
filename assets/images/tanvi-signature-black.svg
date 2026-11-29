@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 872" width="900" height="872">
+  <g fill="none" stroke="#000000" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <!-- 1. K Stem -->
+    <path id="k_stem" d="M 185 210 L 185 625" stroke-width="14" />
+    <!-- 2. K Arms -->
+    <path id="k_arms" d="M 275 250 Q 225 330 185 415 Q 235 520 285 620" />
+    <!-- 3. Round 1 around K -->
+    <path id="round_1" d="M 220 230 C 145 250 140 370 140 430 C 140 510 160 610 225 615 C 285 620 300 520 300 430 C 300 340 280 240 220 230" />
+    <!-- 4. Round 2 around K -->
+    <path id="round_2" d="M 240 175 C 130 190 95 310 95 420 C 95 530 135 650 220 655 C 290 660 335 550 335 420 C 335 290 295 170 240 175" />
+    <!-- 5. Curve and Standing Line -->
+    <path id="curve_standing" d="M 290 530 C 330 570 380 500 430 480 C 480 460 510 535 560 535 C 610 535 650 495 695 535 L 735 540 L 735 195 C 735 175 765 175 780 230 C 795 290 775 480 755 680 L 740 845" />
+    <!-- 6. Up Line -->
+    <path id="up_line" d="M 85 288 Q 430 282 775 275" />
+    <!-- 7. Down Line -->
+    <path id="down_line" d="M 165 622 Q 425 612 685 600" />
+    <!-- 8. Heart -->
+    <path id="heart" d="M 573 372 C 555 345 535 365 535 390 C 535 415 555 435 573 445 C 591 435 611 415 611 390 C 611 365 591 345 573 372 Z" fill="#000000" />
+    <!-- 9. Dots -->
+    <circle cx="532" cy="672" r="10" fill="#000000" stroke="none" />
+    <circle cx="622" cy="666" r="10" fill="#000000" stroke="none" />
+  </g>
+</svg>

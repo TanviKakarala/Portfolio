@@ -151,25 +151,41 @@
     <div class="card sig-anim-card" id="sigAnimCard" style="text-align:center;padding:16px 14px 14px;margin:12px 0 8px;background:rgba(255,255,255,0.7);border-radius:10px;border:1px solid rgba(212,168,83,0.3);box-shadow:0 4px 16px rgba(0,0,0,0.04);">
       <!-- Signature Stage Container with real aspect ratio 900:872 -->
       <div id="sigStage" style="position:relative;width:215px;height:208px;margin:0 auto 6px;cursor:pointer;" title="Click to replay signing animation">
-        <!-- The authentic high-res clean signature image -->
-        <img id="tanviRealSigImg" src="assets/images/tanvi-signature-clean.png" alt="Tanvi Kakarala" 
-             style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transition:opacity 0.45s cubic-bezier(0.16,1,0.3,1);pointer-events:none;">
-             
-        <!-- The animated vector SVG overlay -->
+        <!-- The clean black signature vector SVG -->
         <svg id="tanviSigSvg" viewBox="0 0 900 872" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;">
           <defs>
             <filter id="penTipGlow" x="-50%" y="-50%" width="200%" height="200%">
-              <feGaussianBlur in="SourceGraphic" stdDeviation="6" result="blur"/>
+              <feGaussianBlur in="SourceGraphic" stdDeviation="5" result="blur"/>
               <feMerge>
                 <feMergeNode in="blur"/>
                 <feMergeNode in="SourceGraphic"/>
               </feMerge>
             </filter>
           </defs>
-          <g id="sigStrokeGroup" fill="none" stroke="#122b68" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"></g>
+          <g id="sigStrokeGroup" fill="none" stroke="#000000" stroke-linecap="round" stroke-linejoin="round">
+            <!-- 1. K Stem -->
+            <path id="sig_k_stem" d="M 185 210 L 185 625" stroke-width="14" />
+            <!-- 2. K Arms -->
+            <path id="sig_k_arms" d="M 275 250 Q 225 330 185 415 Q 235 520 285 620" stroke-width="13" />
+            <!-- 3. Round 1 around K -->
+            <path id="sig_round_1" d="M 220 230 C 145 250 140 370 140 430 C 140 510 160 610 225 615 C 285 620 300 520 300 430 C 300 340 280 240 220 230" stroke-width="13" />
+            <!-- 4. Round 2 around K -->
+            <path id="sig_round_2" d="M 240 175 C 130 190 95 310 95 420 C 95 530 135 650 220 655 C 290 660 335 550 335 420 C 335 290 295 170 240 175" stroke-width="13" />
+            <!-- 5. Curve and Standing Line -->
+            <path id="sig_curve_standing" d="M 290 530 C 330 570 380 500 430 480 C 480 460 510 535 560 535 C 610 535 650 495 695 535 L 735 540 L 735 195 C 735 175 765 175 780 230 C 795 290 775 480 755 680 L 740 845" stroke-width="13" />
+            <!-- 6. Up Line -->
+            <path id="sig_up_line" d="M 85 288 Q 430 282 775 275" stroke-width="13" />
+            <!-- 7. Down Line -->
+            <path id="sig_down_line" d="M 165 622 Q 425 612 685 600" stroke-width="13" />
+            <!-- 8. Heart -->
+            <path id="sig_heart" d="M 573 372 C 555 345 535 365 535 390 C 535 415 555 435 573 445 C 591 435 611 415 611 390 C 611 365 591 345 573 372 Z" fill="none" stroke-width="12" />
+            <!-- 9. Dots -->
+            <circle id="sig_dot_1" cx="532" cy="672" r="10" fill="#000000" stroke="none" style="opacity:0;transition:opacity 0.2s;" />
+            <circle id="sig_dot_2" cx="622" cy="666" r="10" fill="#000000" stroke="none" style="opacity:0;transition:opacity 0.2s;" />
+          </g>
           <!-- Moving glowing cyan/rose pen tip -->
-          <circle id="sigPenTracer" r="9" fill="#00f5ff" filter="url(#penTipGlow)" style="opacity:0;pointer-events:none;transition:opacity 0.2s;" />
-          <circle id="sigPenCore" r="4" fill="#ffffff" style="opacity:0;pointer-events:none;transition:opacity 0.2s;" />
+          <circle id="sigPenTracer" r="8" fill="#00f5ff" filter="url(#penTipGlow)" style="opacity:0;pointer-events:none;transition:opacity 0.2s;" />
+          <circle id="sigPenCore" r="3.5" fill="#ffffff" style="opacity:0;pointer-events:none;transition:opacity 0.2s;" />
         </svg>
       </div>
 
@@ -351,7 +367,6 @@
     <div class="c orn"><i></i><span class="orn-dot"></span><i></i></div>
     <div class="c" id="tag">WORK &nbsp;<b>•</b>&nbsp; LEARN &nbsp;<b>•</b>&nbsp; GROW</div>
     <img id="tear" src="assets/images/tanvi-cover-cutout.webp" alt="Tanvi Kakarala" draggable="false">
-    <img id="nm" src="assets/images/tanvi-signature-clean.png" alt="Tanvi Kakarala" draggable="false">
   </div>
   <div class="face L">
     <section class="pg">
@@ -561,363 +576,60 @@
 
     
     // =======================================================================
-    // REAL HANDWRITTEN SIGNING ANIMATION ENGINE (Tanvi Kakarala)
+    // CLEAN BLACK HANDWRITTEN SIGNING ANIMATION (Exact Human Sequence)
+    // 1. K (stem + arms) -> 2. Two rounds around K -> 3. Curve & standing line ->
+    // 4. Up line -> 5. Down line -> 6. Heart -> 7. Dots
     // =======================================================================
-    const SIG_PATHS = [
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_0",
-    "d": "M 57 309 L 86 305 L 102 305 L 107 309 L 99 369 L 97 370 L 90 363 L 83 364 L 76 369 L 96 375 L 93 416 L 102 423 L 103 450 L 86 450 L 85 422 L 121 386 L 97 374 L 98 371 L 122 387 L 146 412 L 165 417 L 169 398 L 187 387 L 196 368 L 196 361 L 206 340 L 212 302 L 215 301 L 211 301",
-    "len": 596,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_1",
-    "d": "M 152 169 L 155 177 L 154 199 L 156 201 L 183 189 L 198 175 L 203 175 L 225 164 L 238 163 L 271 169 L 287 179 L 295 180 L 322 211 L 336 217 L 339 221 L 329 221 L 329 216 L 329 226 L 324 227 L 323 234 L 321 233 L 334 254 L 336 269",
-    "len": 337,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_2",
-    "d": "M 155 202 L 151 215 L 149 242 L 132 251 L 124 269 L 150 243 L 155 248 L 157 269",
-    "len": 154,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_3",
-    "d": "M 191 167 L 210 183",
-    "len": 34,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_4",
-    "d": "M 69 301 L 69 305",
-    "len": 14,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_5",
-    "d": "M 112 302 L 108 308 L 114 302 L 177 301 L 159 303 L 164 392 L 168 397 L 165 418 L 166 447 L 159 481 L 165 499 L 165 600 L 159 608 L 141 604 L 132 598 L 129 575 L 115 547 L 113 532 L 107 531 L 98 521 L 98 512 L 91 496 L 88 458 L 96 458 L 103 451 L 106 458 L 107 482 L 91 482 L 109 484 L 112 506 L 99 511 L 113 511 L 113 507 L 117 527 L 113 531 L 106 532 L 97 540 L 86 541 L 81 535 L 85 543 L 65 553 L 62 557 L 77 587 L 82 591 L 122 602 L 128 602 L 131 599 L 160 609 L 165 628 L 169 633 L 162 641 L 169 644 L 163 650 L 155 650 L 155 646 L 145 651 L 172 641 L 170 635 L 173 641 L 202 649 L 211 641 L 256 636 L 257 645 L 253 650 L 249 651 L 246 648 L 245 638 L 271 636 L 291 625 L 290 607 L 295 605 L 298 599 L 298 590 L 295 587 L 273 580 L 264 580 L 270 597 L 280 604 L 289 606 L 299 589 L 311 583 L 323 562 L 339 556 L 321 560 L 323 528 L 337 441 L 337 409 L 333 371 L 326 369 L 302 352 L 296 351 L 275 352 L 277 361 L 273 353 L 269 353 L 252 369 L 237 396 L 226 444 L 226 477 L 230 505 L 233 507 L 237 528 L 233 536 L 219 528 L 217 510 L 213 508 L 190 460 L 183 453 L 167 447",
-    "len": 2050,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_6",
-    "d": "M 249 215 L 261 213 L 261 209 L 265 220 L 263 233 L 272 225 L 267 221 L 248 218 L 248 216 L 233 247 L 227 269",
-    "len": 147,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_7",
-    "d": "M 285 181 L 281 185 L 282 192",
-    "len": 22,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_8",
-    "d": "M 320 212 L 319 222 L 322 228 L 321 211",
-    "len": 43,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_9",
-    "d": "M 86 451 L 87 457",
-    "len": 16,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_10",
-    "d": "M 274 352 L 287 352 L 287 356",
-    "len": 27,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_11",
-    "d": "M 146 492 L 158 486 L 142 496 L 132 516 L 118 522",
-    "len": 79,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_12",
-    "d": "M 339 339 L 339 362 L 334 371",
-    "len": 43,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_13",
-    "d": "M 220 507 L 229 506 L 218 509 L 243 556 L 263 579",
-    "len": 114,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_14",
-    "d": "M 331 493 L 339 500",
-    "len": 20,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "monogram",
-    "id": "sig_stroke_monogram_15",
-    "d": "M 205 650 L 209 655 L 219 656 L 220 649 L 220 657 L 245 654 L 248 652 L 239 653 L 236 649 L 258 646 L 265 651 L 274 645 L 272 637 L 275 646 L 292 626 L 297 628 L 339 623",
-    "len": 217,
-    "delay": 0.05,
-    "dur": 0.75
-  },
-  {
-    "name": "top_line",
-    "id": "sig_stroke_top_line_0",
-    "d": "M 111 303 L 124 267",
-    "len": 48,
-    "delay": 0.75,
-    "dur": 0.45
-  },
-  {
-    "name": "top_line",
-    "id": "sig_stroke_top_line_1",
-    "d": "M 114 302 L 158 302 L 156 267",
-    "len": 89,
-    "delay": 0.75,
-    "dur": 0.45
-  },
-  {
-    "name": "top_line",
-    "id": "sig_stroke_top_line_2",
-    "d": "M 159 303 L 190 298 L 214 302 L 221 295 L 227 267 L 227 296 L 222 296 L 339 290 L 340 303 L 341 290 L 360 289 L 360 274 L 357 267 L 337 272 L 338 289 L 336 267 L 362 290 L 365 290 L 366 303 L 367 289 L 410 287 L 416 291 L 426 286 L 427 281 L 427 287 L 458 284 L 645 283 L 646 285 L 646 282 L 731 280 L 780 273",
-    "len": 878,
-    "delay": 0.75,
-    "dur": 0.45
-  },
-  {
-    "name": "top_line",
-    "id": "sig_stroke_top_line_3",
-    "d": "M 411 286 L 419 286",
-    "len": 18,
-    "delay": 0.75,
-    "dur": 0.45
-  },
-  {
-    "name": "mid_script",
-    "id": "sig_stroke_mid_script_0",
-    "d": "M 320 570 L 323 562 L 340 555 L 352 535 L 360 513 L 367 508 L 370 430",
-    "len": 170,
-    "delay": 1.1,
-    "dur": 0.55
-  },
-  {
-    "name": "mid_script",
-    "id": "sig_stroke_mid_script_1",
-    "d": "M 337 430 L 331 488 L 323 528 L 322 561",
-    "len": 142,
-    "delay": 1.1,
-    "dur": 0.55
-  },
-  {
-    "name": "mid_script",
-    "id": "sig_stroke_mid_script_2",
-    "d": "M 331 493 L 338 500 L 371 509 L 392 535 L 401 538 L 412 538 L 427 530 L 440 527 L 484 501 L 491 500 L 499 501 L 526 530 L 552 545 L 569 549 L 633 552 L 655 549 L 657 546 L 694 536 L 719 537",
-    "len": 444,
-    "delay": 1.1,
-    "dur": 0.55
-  },
-  {
-    "name": "mid_script",
-    "id": "sig_stroke_mid_script_3",
-    "d": "M 426 534 L 430 537",
-    "len": 15,
-    "delay": 1.1,
-    "dur": 0.55
-  },
-  {
-    "name": "mid_script",
-    "id": "sig_stroke_mid_script_4",
-    "d": "M 556 436 L 568 430",
-    "len": 23,
-    "delay": 1.1,
-    "dur": 0.55
-  },
-  {
-    "name": "bot_line",
-    "id": "sig_stroke_bot_line_0",
-    "d": "M 150 605 L 159 607 L 165 600 L 165 588 L 159 608 L 168 632",
-    "len": 86,
-    "delay": 1.55,
-    "dur": 0.4
-  },
-  {
-    "name": "bot_line",
-    "id": "sig_stroke_bot_line_1",
-    "d": "M 266 588 L 272 599 L 291 607 L 290 625 L 294 628 L 438 611 L 438 616 L 440 612 L 450 610 L 700 595",
-    "len": 481,
-    "delay": 1.55,
-    "dur": 0.4
-  },
-  {
-    "name": "bot_line",
-    "id": "sig_stroke_bot_line_2",
-    "d": "M 296 588 L 298 599 L 292 606 L 299 589 L 303 588",
-    "len": 52,
-    "delay": 1.55,
-    "dur": 0.4
-  },
-  {
-    "name": "bot_line",
-    "id": "sig_stroke_bot_line_3",
-    "d": "M 280 631 L 289 625",
-    "len": 20,
-    "delay": 1.55,
-    "dur": 0.4
-  },
-  {
-    "name": "right_quill",
-    "id": "sig_stroke_right_quill_0",
-    "d": "M 808 196 L 810 210 L 805 213 L 803 219 L 803 268 L 825 269 L 816 285 L 803 285 L 803 271 L 785 271 L 774 275 L 742 279 L 710 280",
-    "len": 246,
-    "delay": 1.85,
-    "dur": 0.55
-  },
-  {
-    "name": "right_quill",
-    "id": "sig_stroke_right_quill_1",
-    "d": "M 811 210 L 835 221 L 851 244 L 854 255 L 851 259 L 842 260 L 827 268 L 803 269 L 806 351 L 809 382 L 816 415 L 821 502 L 825 521 L 822 527 L 822 543 L 786 554 L 758 554 L 729 539 L 710 536",
-    "len": 524,
-    "delay": 1.85,
-    "dur": 0.55
-  },
-  {
-    "name": "right_quill",
-    "id": "sig_stroke_right_quill_2",
-    "d": "M 825 218 L 824 224",
-    "len": 16,
-    "delay": 1.85,
-    "dur": 0.55
-  },
-  {
-    "name": "right_quill",
-    "id": "sig_stroke_right_quill_3",
-    "d": "M 855 257 L 860 261 L 870 279 L 882 325 L 881 398 L 872 434 L 859 471 L 855 476 L 853 487 L 848 494 L 842 497 L 844 503 L 848 500 L 848 495 L 840 511 L 826 520 L 822 546 L 822 613 L 824 614 L 834 605 L 823 615 L 822 620 L 825 629 L 825 706 L 819 783 L 816 800 L 803 821 L 787 838 L 779 832 L 786 839 L 784 843 L 767 854 L 760 855 L 769 856 L 779 851 L 778 849 L 781 852",
-    "len": 754,
-    "delay": 1.85,
-    "dur": 0.55
-  },
-  {
-    "name": "right_quill",
-    "id": "sig_stroke_right_quill_4",
-    "d": "M 714 588 L 714 594 L 746 594 L 749 596 L 761 591 L 776 589 L 748 597 L 742 606 L 713 594 L 710 595",
-    "len": 154,
-    "delay": 1.85,
-    "dur": 0.55
-  },
-  {
-    "name": "heart",
-    "id": "sig_stroke_heart_0",
-    "d": "M 549 355 L 552 369 L 561 377 L 577 384 L 578 363 L 592 363 L 592 360 L 592 373 L 578 385 L 575 417 L 571 426 L 556 436",
-    "len": 183,
-    "delay": 2.3,
-    "dur": 0.35
-  },
-  {
-    "name": "heart",
-    "id": "sig_stroke_heart_1",
-    "d": "M 541 357 L 550 366",
-    "len": 22,
-    "delay": 2.3,
-    "dur": 0.35
-  },
-  {
-    "name": "dots",
-    "id": "sig_stroke_dots_0",
-    "d": "M 530 661 L 536 668 L 540 665 L 561 666 L 563 668 L 561 682 L 553 685 L 541 684 L 534 675 L 536 669",
-    "len": 100,
-    "delay": 2.55,
-    "dur": 0.25
-  },
-  {
-    "name": "dots",
-    "id": "sig_stroke_dots_1",
-    "d": "M 605 655 L 618 672 L 629 674 L 635 671 L 638 664 L 631 656 L 647 672",
-    "len": 90,
-    "delay": 2.55,
-    "dur": 0.25
-  }
-];
+    const CLEAN_SIG_STROKES = [
+      { id: 'sig_k_stem', delay: 0.05, dur: 0.28 },
+      { id: 'sig_k_arms', delay: 0.28, dur: 0.32 },
+      { id: 'sig_round_1', delay: 0.55, dur: 0.45 },
+      { id: 'sig_round_2', delay: 0.95, dur: 0.50 },
+      { id: 'sig_curve_standing', delay: 1.40, dur: 0.70 },
+      { id: 'sig_up_line', delay: 2.05, dur: 0.35 },
+      { id: 'sig_down_line', delay: 2.35, dur: 0.32 },
+      { id: 'sig_heart', delay: 2.62, dur: 0.28 }
+    ];
     let sigRafId = null;
-    let sigAnimRunning = false;
-
-    function initSignaturePaths() {
-      const group = $('#sigStrokeGroup');
-      if (!group || group.children.length > 0) return;
-      SIG_PATHS.forEach((p, idx) => {
-        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-        path.setAttribute('d', p.d);
-        path.setAttribute('id', p.id);
-        path.setAttribute('data-name', p.name);
-        group.appendChild(path);
-        const len = path.getTotalLength() || p.len;
-        path.style.strokeDasharray = `${len} ${len}`;
-        path.style.strokeDashoffset = `${len}`;
-        path.style.opacity = '0';
-      });
-    }
 
     function playSignatureAnimation() {
       const group = $('#sigStrokeGroup');
-      const realImg = $('#tanviRealSigImg');
       const tracer = $('#sigPenTracer');
       const core = $('#sigPenCore');
+      const dot1 = $('#sig_dot_1');
+      const dot2 = $('#sig_dot_2');
       const replayBtn = $('#sigReplayBtn');
-      if (!group || !realImg) return;
+      if (!group) return;
 
       if (sigRafId) cancelAnimationFrame(sigRafId);
-      initSignaturePaths();
 
       if (replayBtn) {
         replayBtn.style.transform = 'rotate(180deg)';
         setTimeout(() => { if (replayBtn) replayBtn.style.transform = 'none'; }, 600);
       }
 
-      // Reset image and vector strokes
-      realImg.style.opacity = '0';
-      const paths = Array.from(group.querySelectorAll('path'));
-      paths.forEach(p => {
-        const len = p.getTotalLength();
-        p.style.strokeDashoffset = `${len}`;
-        p.style.opacity = '1';
+      // Prepare paths
+      const pathElements = CLEAN_SIG_STROKES.map(s => {
+        const el = document.getElementById(s.id);
+        if (el) {
+          const len = el.getTotalLength();
+          el.style.strokeDasharray = `${len} ${len}`;
+          el.style.strokeDashoffset = `${len}`;
+          el.style.opacity = '1';
+        }
+        return el;
       });
 
+      const heartEl = document.getElementById('sig_heart');
+      if (heartEl) heartEl.style.fill = 'none';
+
+      if (dot1) dot1.style.opacity = '0';
+      if (dot2) dot2.style.opacity = '0';
       if (tracer) tracer.style.opacity = '0';
       if (core) core.style.opacity = '0';
 
-      const startTime = performance.now() + 180;
-      const totalDuration = 2400; // ms
+      const startTime = performance.now() + 150;
+      const totalDuration = 3100; // ms
 
       function updateSigFrame(now) {
         const elapsed = now - startTime;
@@ -927,28 +639,32 @@
         }
 
         let activePt = null;
-        let anyActive = false;
 
-        paths.forEach((p, i) => {
-          const def = SIG_PATHS[i];
-          const startMs = def.delay * 1000;
-          const durMs = def.dur * 1000;
+        CLEAN_SIG_STROKES.forEach((s, i) => {
+          const el = pathElements[i];
+          if (!el) return;
+          const startMs = s.delay * 1000;
+          const durMs = s.dur * 1000;
           const progress = Math.max(0, Math.min(1, (elapsed - startMs) / durMs));
-          const len = p.getTotalLength();
+          const len = el.getTotalLength();
 
-          // Ease out cubic for natural handwriting flow
-          const eased = 1 - Math.pow(1 - progress, 2.5);
-          p.style.strokeDashoffset = `${len * (1 - eased)}`;
+          // Ease out cubic
+          const eased = 1 - Math.pow(1 - progress, 2.2);
+          el.style.strokeDashoffset = `${len * (1 - eased)}`;
 
           if (progress > 0 && progress < 1) {
-            anyActive = true;
             try {
-              const pt = p.getPointAtLength(len * eased);
-              activePt = pt;
+              activePt = el.getPointAtLength(len * eased);
             } catch(e) {}
           }
         });
 
+        // Heart fill & dots trigger at precise times
+        if (elapsed >= 2880 && heartEl) heartEl.style.fill = '#000000';
+        if (elapsed >= 2850 && dot1) dot1.style.opacity = '1';
+        if (elapsed >= 2950 && dot2) dot2.style.opacity = '1';
+
+        // Update active pen tracer
         if (activePt && tracer && core) {
           tracer.style.opacity = '1';
           core.style.opacity = '1';
@@ -961,14 +677,8 @@
           core.style.opacity = '0';
         }
 
-        if (elapsed < totalDuration + 150) {
+        if (elapsed < totalDuration + 100) {
           sigRafId = requestAnimationFrame(updateSigFrame);
-        } else {
-          // Complete! Crossfade into 100% authentic high-resolution scan
-          realImg.style.opacity = '1';
-          setTimeout(() => {
-            paths.forEach(p => p.style.opacity = '0');
-          }, 400);
         }
       }
 
