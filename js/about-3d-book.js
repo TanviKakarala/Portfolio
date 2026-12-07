@@ -107,7 +107,7 @@
       <h2 style="font-size:23px;margin-top:2px">CAMPUS BOOTCAMPS &amp; LECTURES</h2>
       <div class="dv"><i></i><span class="dv-dot"></span><i></i></div>
       <p style="font-size:10.5px;line-height:1.4;color:var(--ink);margin-top:3px">
-        Conducting technical bootcamps across 6+ premier engineering colleges, training 1000+ students in systems &amp; data engineering.
+        Conducting technical bootcamps across 6+ premier engineering colleges, training 3,000+ students in systems &amp; data engineering.
       </p>
     </div>
 
