@@ -388,7 +388,7 @@
     <section class="pg">
       <div class="hd"><span>Portrait</span><span>01</span></div>
       <div class="photo">
-        <img src="assets/images/tanvi-portrait.webp" alt="Tanvi Kakarala" draggable="false">
+        <img src="assets/images/tanvi-portrait.webp?v=2" alt="Tanvi Kakarala" style="object-position:center 25%" draggable="false">
       </div>
       <div>
         <div class="card" style="margin-top:0">

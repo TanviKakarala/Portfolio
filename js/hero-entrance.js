@@ -28,8 +28,9 @@
     // --- 1. Dynamic Per-Character Linear Gradient Alignment ---
     function alignGradient() {
       if (!titleContainer || chars.length === 0) return;
-      const containerRect = titleContainer.getBoundingClientRect();
-      const totalWidth = containerRect.width;
+      const firstRect = chars[0].getBoundingClientRect();
+      const lastRect = chars[chars.length - 1].getBoundingClientRect();
+      const totalWidth = Math.ceil(lastRect.right - firstRect.left) + 6;
 
       if (totalWidth <= 0) return;
 
@@ -37,17 +38,22 @@
 
       chars.forEach((c) => {
         const cRect = c.getBoundingClientRect();
-        const offsetX = cRect.left - containerRect.left;
+        const offsetX = cRect.left - firstRect.left;
         c.style.setProperty('--char-x', `${offsetX}px`);
       });
     }
 
-    // Run gradient alignment immediately
+    // Run gradient alignment immediately & on font/layout changes
     alignGradient();
     window.addEventListener('resize', alignGradient, { passive: true });
     window.addEventListener('orientationchange', alignGradient, { passive: true });
+    window.addEventListener('load', alignGradient, { passive: true });
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(alignGradient);
+    }
+    if ('ResizeObserver' in window && titleContainer) {
+      const titleRO = new ResizeObserver(alignGradient);
+      titleRO.observe(titleContainer);
     }
 
     // --- 2. GSAP Entrance Orchestration ---

@@ -275,18 +275,66 @@
     });
 
     let hasAnimated = false;
+    let entranceTl = null;
+    let ropeBreathTween = null;
+    let settleTimer = null;
+
+    function resetHangingState() {
+      hasAnimated = false;
+      if (settleTimer) {
+        clearTimeout(settleTimer);
+        settleTimer = null;
+      }
+      if (entranceTl) {
+        entranceTl.kill();
+        entranceTl = null;
+      }
+      if (ropeBreathTween) {
+        ropeBreathTween.kill();
+        ropeBreathTween = null;
+      }
+      cards.forEach((card, idx) => {
+        if (card._windTimeline) {
+          card._windTimeline.kill();
+          card._windTimeline = null;
+        }
+        gsap.killTweensOf(card);
+        const off = initialOffsets[idx] || { y: 460, x: 0, rot: 0, rotY: 0, rotX: 0 };
+        gsap.set(card, {
+          opacity: 0,
+          y: off.y,
+          x: off.x,
+          rotation: off.rot,
+          rotateY: off.rotY,
+          rotateX: off.rotX,
+          scale: 0.90,
+          transformOrigin: '50% 0%'
+        });
+      });
+      gsap.killTweensOf(headerRow);
+      gsap.set(headerRow, { opacity: 0, y: 28 });
+      if (threadWrap) {
+        gsap.killTweensOf(threadWrap);
+        gsap.set(threadWrap, { opacity: 0, scaleX: 0.96, transformOrigin: 'center center' });
+      }
+      if (ropePaths.length) {
+        gsap.killTweensOf(ropePaths);
+        gsap.set(ropePaths, { attr: { d: ropeNormalPath }, y: 0 });
+      }
+    }
 
     function runHangingEntranceSequence() {
       if (hasAnimated) return;
       hasAnimated = true;
 
       const tl = gsap.timeline();
+      entranceTl = tl;
 
       // Step 1: Heading slides into place (0.5s ease-out)
       tl.to(headerRow, {
         opacity: 1,
         y: 0,
-        duration: 0.5,
+        duration: 0.45,
         ease: 'power2.out'
       });
 
@@ -295,16 +343,16 @@
         tl.to(threadWrap, {
           opacity: 1,
           scaleX: 1,
-          duration: 0.55,
+          duration: 0.45,
           ease: 'power2.out'
         }, '-=0.2');
       }
 
       // Step 3: Cards fly up like paper caught in a rising updraft (reverse movement of falling down)
-      const baseStart = 0.55;
+      const baseStart = 0.45;
 
       cards.forEach((card, idx) => {
-        const cardStartTime = baseStart + (idx * 0.18);
+        const cardStartTime = baseStart + (idx * 0.22);
         const targetAngle = restingAngles[idx] || 0;
 
         const draftConfig = [
@@ -324,7 +372,7 @@
           rotateY: draftConfig.midRotY,
           rotateX: 4,
           scale: 0.94,
-          duration: 0.34,
+          duration: 0.36,
           ease: 'sine.out'
         })
         // Stage 2: Swooping S-curve back across as it gains lift
@@ -336,7 +384,7 @@
           rotateY: draftConfig.midRotY * -0.6,
           rotateX: -3,
           scale: 0.98,
-          duration: 0.32,
+          duration: 0.34,
           ease: 'sine.inOut'
         })
         // Stage 3: Approaches rope at the top with slight upward aerodynamic overshoot
@@ -348,7 +396,7 @@
           rotateY: 0,
           rotateX: 0,
           scale: 1.01,
-          duration: 0.22,
+          duration: 0.24,
           ease: 'power1.out'
         })
         // Stage 4: Clothespin clips onto rope & card elastically rebounds to resting angle
@@ -359,17 +407,17 @@
           rotateY: 0,
           rotateX: 0,
           scale: 1.0,
-          duration: 0.7,
+          duration: 0.72,
           ease: 'elastic.out(1.15, 0.45)',
           onComplete: () => {
-            startWindBreezeMovement(card, idx, targetAngle);
+            if (hasAnimated) startWindBreezeMovement(card, idx, targetAngle);
           }
         });
 
         tl.add(cardFlightTl, cardStartTime);
 
         // Rope physical reaction on clothespin impact: dips and bounces
-        const impactTime = cardStartTime + 0.88;
+        const impactTime = cardStartTime + 0.94;
         if (ropePaths.length) {
           tl.to(ropePaths, {
             attr: { d: ropeDipPath },
@@ -387,7 +435,7 @@
 
       // Subtle living wave breathing motion on the clothesline rope
       if (ropePaths.length) {
-        gsap.to(ropePaths, {
+        ropeBreathTween = gsap.to(ropePaths, {
           y: 1.5,
           duration: 4.0,
           yoyo: true,
@@ -488,32 +536,32 @@
       });
     }
 
-    // Trigger when user opens or scrolls into this section (once: true)
+    // Trigger only when user settles onto #creator (prevents premature firing during fast pass-through scrolls)
+    // and cleanly reset when scrolled completely out of view so it replays when revisiting.
     if ('IntersectionObserver' in window) {
+      let currentRatio = 0;
       const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
-          if (entry.isIntersecting) {
-            runHangingEntranceSequence();
+          currentRatio = entry.intersectionRatio;
+          if (currentRatio >= 0.52 && !hasAnimated) {
+            if (!settleTimer) {
+              settleTimer = setTimeout(() => {
+                settleTimer = null;
+                if (currentRatio >= 0.45 && !hasAnimated) {
+                  runHangingEntranceSequence();
+                }
+              }, 110);
+            }
+          } else if (currentRatio <= 0.04) {
+            resetHangingState();
           }
         });
       }, {
-        threshold: 0.2
+        threshold: [0, 0.04, 0.25, 0.52, 0.75]
       });
       observer.observe(creatorSec);
     } else {
       runHangingEntranceSequence();
-    }
-
-    // ScrollTrigger hook if available
-    if (typeof ScrollTrigger !== 'undefined') {
-      try {
-        ScrollTrigger.create({
-          trigger: creatorSec,
-          start: 'top 75%',
-          once: true,
-          onEnter: runHangingEntranceSequence
-        });
-      } catch (e) {}
     }
   }
 
